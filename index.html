@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><title>ห้องติวสอบ QE</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="แอปติวสอบ ต้องใส่รหัสก่อนเข้าอ่าน"><meta name="robots" content="noindex">
+<meta name="theme-color" content="#e7dcfb"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ติว QE"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="favicon.png"><link rel="stylesheet" href="fonts.css">
+<style>#net{position:fixed;left:50%;transform:translateX(-50%);top:calc(82px + env(safe-area-inset-top));z-index:60;max-width:88vw;width:max-content;box-sizing:border-box;padding:8px 18px;border-radius:18px;font:600 15px/1.5 "IBM Plex Sans Thai Looped",Tahoma,sans-serif;background:#ffe28a;color:#3b2a00;box-shadow:0 4px 0 #cfa93a,0 8px 18px rgb(60 30 120/.2);pointer-events:none;text-align:center}#net.mini{left:auto;right:10px;transform:none;top:calc(74px + env(safe-area-inset-top));padding:2px 12px;font-size:14px;box-shadow:0 2px 0 #cfa93a}#net.ok{background:#bdeccb;color:#123f26;box-shadow:0 4px 0 #6fb98a}</style>
+<style id="lg">
+body{margin:0;background:#e7dcfb;color:#2b2340;font:17px/1.75 "IBM Plex Sans Thai Looped",Tahoma,sans-serif}
+.lg{min-height:100vh;box-sizing:border-box;display:grid;place-items:center;padding:20px 16px}
+.lg form{background:#fff;border-radius:30px;padding:26px 24px;max-width:420px;width:100%;box-sizing:border-box;text-align:center}
+.lg h1{font:500 28px/1.35 Mitr,sans-serif;margin:8px 0 2px}.lg p{margin:6px 0}
+.lg label{display:block;font-weight:600;margin-top:14px}
+.lg input{font:500 20px/1.3 Mitr,sans-serif;text-align:center;width:100%;box-sizing:border-box;min-height:58px;border:2px solid #a98be0;border-radius:18px;margin:8px 0;color:#2b2340;background:#fff}
+.lg button{font:500 19px Mitr,sans-serif;width:100%;min-height:54px;border:0;border-radius:18px;background:#6340a8;color:#fff;box-shadow:0 4px 0 #432a78;margin-top:8px;cursor:pointer}
+.lg #c{letter-spacing:2px;text-transform:uppercase;font-size:24px}
+.lg .tab{display:flex;gap:8px;background:#f1eafd;border-radius:20px;padding:6px;margin-top:12px}.lg .tab button{margin:0;min-height:46px;font-size:16px;background:none;color:#4b3a78;box-shadow:none;padding:0 6px}.lg .tab button[aria-pressed=true]{background:#2d7a50;color:#fff}
+.lg .eye{background:none;color:#4b3a78;box-shadow:none;min-height:44px;font-size:16px;margin:0;text-decoration:underline}
+.lg .num{background:#fff0b8;border-radius:18px;padding:10px 14px;margin:12px 0}.lg .num b{font:500 30px/1.3 Mitr,sans-serif;display:block}
+.lg [hidden]{display:none!important}
+.lg #inst{text-align:left;background:#d9f3e1;color:#17402a;border-radius:20px;padding:14px 18px;margin:14px 0;font-size:16px}.lg #inst ol{margin:6px 0;padding-left:22px}
+.lg button:disabled{opacity:.6}.lg .er{color:#a3283f;min-height:1.7em;font-weight:600}
+.lg .nt{background:#d6f1dc;border-radius:18px;padding:12px 16px;font-size:15px;line-height:1.65;text-align:left;margin-top:16px}
+.lg input:focus-visible,.lg button:focus-visible{outline:3px solid #1c6b43;outline-offset:3px}
+/* ปุ่มเคลือบเรซิน */
+.lg button{--r:#bb9bf3;--e:#8a66cf;--s:88 52 160;--h:6px;position:relative;isolation:isolate;overflow:hidden;color:#24183f;border-radius:24px;min-height:58px;-webkit-tap-highlight-color:transparent;touch-action:manipulation;background:radial-gradient(120% 70% at 50% 112%,rgb(255 255 255/.62),transparent 62%),linear-gradient(180deg,rgb(255 255 255/.34),rgb(255 255 255/0) 46%),var(--r);box-shadow:inset 0 2px 1px rgb(255 255 255/.95),inset 0 -3px 5px rgb(var(--s)/.2),inset 0 0 0 1px rgb(255 255 255/.45),0 var(--h) 0 var(--e),0 calc(var(--h) + 5px) 14px rgb(var(--s)/.3);transition:transform .28s cubic-bezier(.34,1.7,.5,1),box-shadow .2s,filter .2s}
+.lg button::before{content:"";position:absolute;z-index:-1;top:4px;left:12px;right:12px;height:38%;border-radius:99px;background:linear-gradient(180deg,rgb(255 255 255/.9),rgb(255 255 255/.12))}
+.lg button::after{content:"";position:absolute;z-index:-1;top:-30%;bottom:-30%;left:-60%;width:38%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgb(255 255 255/.75),transparent)}
+.lg .tab{padding:8px 8px 14px;border-radius:26px;gap:10px}.lg .tab button{--h:4px;--r:#f3ecff;--e:#c5b2ea;color:#24183f;border-radius:20px;min-height:48px;background:radial-gradient(120% 70% at 50% 112%,rgb(255 255 255/.62),transparent 62%),linear-gradient(180deg,rgb(255 255 255/.34),rgb(255 255 255/0) 46%),var(--r);box-shadow:inset 0 2px 1px rgb(255 255 255/.95),0 var(--h) 0 var(--e),0 8px 12px rgb(var(--s)/.2)}
+.lg .tab button[aria-pressed=true]{--r:#a5e6bb;--e:#5fb183;--s:36 110 70;color:#24183f;background:radial-gradient(120% 70% at 50% 112%,rgb(255 255 255/.62),transparent 62%),linear-gradient(180deg,rgb(255 255 255/.34),rgb(255 255 255/0) 46%),var(--r)}
+@media(hover:hover){.lg button:not(:disabled):hover{transform:translateY(-3px) scale(1.02);filter:saturate(1.15) brightness(1.03);box-shadow:inset 0 2px 1px #fff,inset 0 0 0 1px rgb(255 255 255/.6),0 calc(var(--h) + 2px) 0 var(--e),0 calc(var(--h) + 12px) 22px rgb(var(--s)/.36)}.lg button:not(:disabled):hover::after{left:125%;transition:left .65s ease-out}}
+.lg button:not(:disabled):active{transform:translateY(calc(var(--h) - 1px)) scale(.97,.95);filter:saturate(1.25);transition-duration:.07s;box-shadow:inset 0 3px 7px rgb(var(--s)/.34),inset 0 -1px 2px rgb(255 255 255/.8),0 1px 0 var(--e)}
+.lg .eye,.lg .eye:not(:disabled):hover,.lg .eye:not(:disabled):active{background:none;box-shadow:none;transform:none;color:#4b3a78}.lg .eye::before,.lg .eye::after{display:none}
+.lg .er{margin-top:14px}
+@media(prefers-reduced-motion:reduce){.lg button{transition:none}.lg button::after{display:none}}
+.lg #how{background:#fff0b8}.lg #how summary{cursor:pointer;min-height:32px;font-size:16px}
+.lg .cr{font-size:13px;color:#4b3a78;margin:16px 0 0}
+@media(max-width:700px){.insite .lg{padding-top:46px}}
+/*owl*/
+/* นกฮูก 3 มิติ */
+.lg .owlb.owlb.owlb,.lg .owlb.owlb.owlb:hover,.lg .owlb.owlb.owlb:active{background:none;box-shadow:none;border:0;padding:0;margin:0;overflow:visible;min-height:0;width:auto;display:block;filter:none;border-radius:36px;cursor:pointer;transition:transform .3s cubic-bezier(.34,1.7,.5,1)}
+.lg .owlb.owlb.owlb::before,.lg .owlb.owlb.owlb::after{display:none}.lg .owlb.owlb.owlb:active{transform:scale(.94,.9)}
+.owl{display:block;overflow:visible;height:auto}.o-bob,.o-wave,.o-eyes,.o-tas{transform-box:view-box}
+.o-bob{animation:obob 3.8s ease-in-out infinite;transform-origin:102px 200px}.o-eyes{transform-origin:102px 98px;animation:oblink 5.2s infinite}.o-tas{transform-origin:104px 40px;animation:otas 3.8s ease-in-out infinite}
+.o-wave{transform-origin:154px 152px}.hi .o-wave{animation:owave 2.6s ease-in-out}
+@media(hover:hover){.owlb:hover .o-wave{animation:owave 2.6s ease-in-out infinite}}
+@keyframes obob{50%{transform:translateY(-3px) scale(1.012,.99)}}@keyframes otas{50%{transform:rotate(2.5deg)}}
+@keyframes oblink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+@keyframes owave{0%,100%{transform:rotate(0)}12%,44%,76%{transform:rotate(-15deg)}28%,60%,90%{transform:rotate(13deg)}}
+.say{position:relative;background:#fff;color:#2b2340;border-radius:24px;padding:14px 20px;line-height:1.65;box-shadow:inset 0 -3px 6px rgb(88 52 160/.1),0 5px 0 #cbb6f0,0 12px 18px rgb(88 52 160/.18);animation:osay .5s cubic-bezier(.34,1.6,.5,1)}
+.say::before{content:"";position:absolute;top:-11px;left:var(--tail,64px);width:24px;height:24px;background:#fff;border-radius:7px 0 0 0;transform:rotate(45deg)}
+.say b{font:500 1.08em/1.5 Mitr,sans-serif;color:#4f2f94;display:block}
+@keyframes osay{from{opacity:0;transform:translateY(8px) scale(.95)}}
+@media(prefers-reduced-motion:reduce){.o-bob,.o-eyes,.o-tas,.owlb .o-wave,.say{animation:none!important}}
+.lg .owlb .owl{width:168px;margin:auto}.lg .owlb.owlb.owlb{margin:0 auto 6px;width:auto}.lg .say{--tail:calc(50% - 12px);margin:4px 0 14px;font-size:16px;background:#f6f0ff}.lg .say::before{background:#f6f0ff}
+.lg .hint{font-size:15px;color:#4b3a78}.lg input::placeholder{color:#6d6482;font-size:17px}
+/*endowl*/
+</style>
+</head>
+<body>
+<div id="root"><main class="lg"><form id="f">
+<div id="owl"></div>
+<h1>ห้องติวสอบ QE</h1><p id="m">ใส่หมายเลขและรหัส เพื่อเข้าอ่านและทบทวน</p><div id="inst"></div>
+<div id="p2"><label for="n">หมายเลขผู้ใช้</label><input type="text" id="n" name="username" inputmode="numeric" autocomplete="username" maxlength="4" placeholder="เข้าครั้งแรก เว้นว่างได้"><label for="w">รหัส</label><input type="password" id="w" autocomplete="current-password" maxlength="64"><p class="hint">ครั้งแรกใช้รหัสที่ได้รับ ครั้งต่อไปใช้รหัสที่ตั้งเอง</p></div>
+<div id="p3" hidden><div class="num">หมายเลขผู้ใช้ของคุณ<b id="num"></b>จดไว้ใช้เข้าครั้งต่อไป</div><label for="d">ชื่อที่แสดง</label><input type="text" id="d" autocomplete="nickname" maxlength="30"><label for="w1">ตั้งรหัสใหม่ อย่างน้อย 6 ตัว</label><input type="password" id="w1" autocomplete="new-password" maxlength="64"><label for="w2">ใส่รหัสใหม่อีกครั้ง</label><input type="password" id="w2" autocomplete="new-password" maxlength="64"></div>
+<button type="button" class="eye" id="eye">แสดงรหัส</button>
+<button id="b">เข้าสู่ระบบ</button><p class="er" id="e" role="alert"></p>
+<p id="forgot" style="font-size:15px">ลืมรหัส ให้แจ้งเจ้าของเว็บเพื่อขอรหัสใหม่ ความคืบหน้าไม่หาย</p>
+<details class="nt" id="how"><summary><b>เข้าใช้ครั้งแรก ทำอย่างไร</b></summary>1. เว้นช่องหมายเลขไว้ แล้วใส่รหัสที่ได้รับ<br>2. ตั้งชื่อและรหัสของตนเอง อย่างน้อย 6 ตัว<br>3. จดหมายเลขผู้ใช้ไว้ ครั้งต่อไปใช้หมายเลขกับรหัสที่ตั้งเอง<br>เข้ามาแล้วกดปุ่ม <b>คู่มือ</b> ด้านบน เพื่อดูวิธีใช้แต่ละเมนู</details>
+<div class="nt"><b>ก่อนเข้าใช้</b><br>ระบบบันทึกเวลาที่เข้าใช้ ข้อที่อ่านแล้ว การ์ดที่ต้องทบทวน และคะแนนเช็คความเข้าใจ เจ้าของเว็บดูข้อมูลนี้ได้ ผู้ใช้คนอื่นไม่เห็น ขอลบข้อมูลของตนเองได้ที่เจ้าของเว็บ<br>รหัสที่ตั้งเองไม่แสดงให้ใครเห็น รวมถึงเจ้าของเว็บ และไม่ควรใช้รหัสเดียวกับบัญชีอื่น</div><p class="cr">© 2026 ห้องติวสอบ QE</p>
+</form></main></div>
+<script>
+window.QE_API=window.QE_TEST_API||'https://script.google.com/macros/s/AKfycbwPU787PSeJhD1hqB7BqZTWPkKQiRVHD77l7thEuOBlgJsQo1-fMKiJs1fqGdAGFZF_/exec';
+// ===== แอปบนมือถือ: เก็บสำเนาไว้อ่านตอนไม่มีเน็ต และส่งความคืบหน้าเมื่อเน็ตกลับมา =====
+window.QA=(function(){
+  const MAXD=30*864e5;let db=null;
+  const open=()=>db||(db=new Promise((ok,no)=>{const q=indexedDB.open('qe',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}));
+  const tx=(m,f)=>open().then(d=>new Promise((ok,no)=>{const t=d.transaction('k',m),r=f(t.objectStore('k'));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error)}));
+  const get=k=>tx('readonly',s=>s.get(k)).catch(()=>null),put=(k,v)=>tx('readwrite',s=>s.put(v,k)).catch(()=>null),del=k=>tx('readwrite',s=>s.delete(k)).catch(()=>null);
+  const J=x=>JSON.stringify(x),ob=x=>x&&typeof x==='object'&&!Array.isArray(x);
+  // รวมสามทาง: b = ตอนเริ่ม, l = ในเครื่องนี้, s = บนระบบ (อาจแก้จากเครื่องอื่น)
+  function merge(b,l,s){
+    if(s===undefined&&b===undefined)return l;
+    if(J(l)===J(b))return s;if(J(s)===J(b)||J(s)===J(l))return l;
+    if(ob(l)&&ob(s)){const o={},B=ob(b)?b:{};for(const k of new Set([...Object.keys(s),...Object.keys(l)])){const v=merge(B[k],l[k],s[k]);if(v!==undefined)o[k]=v}return o}
+    if(Array.isArray(l)&&Array.isArray(s)){const B=new Set((Array.isArray(b)?b:[]).map(J)),L=new Set(l.map(J));return[...l,...s.filter(x=>!B.has(J(x))&&!L.has(J(x)))]}
+    return l}
+  const pill=(t,k)=>{let e=document.getElementById('net');if(!t){if(e)e.remove();return}
+    if(!e){e=document.createElement('div');e.id='net';e.setAttribute('role','status');document.body.appendChild(e)}e.className=k||'';e.textContent=t};
+  const isNet=e=>!(e&&e.api);
+  return {
+    async cached(id){const c=id&&await get('copy:'+id);if(!c)return null;if(Date.now()-c.at>MAXD){del('copy:'+id);return null}return c},
+    drop:id=>del('copy:'+id),
+    // เปิดห้องติว: r จากระบบ หรือสำเนาในเครื่อง (off)
+    async begin(r,call,off){
+      const id=r.id,P=(await get('pend:'+id))||{},base={},srv=off?null:r.state;let S=srv,token=r.token,busy=null;
+      const keep=()=>Object.keys(P).length?put('pend:'+id,P):del('pend:'+id);
+      const api=(fn,...a)=>call(fn,token,...a).then(x=>{if(x&&x.error)throw Object.assign(new Error(x.error),{api:1});return x});
+      const copy={...r,state:{...r.state},at:off?r.at:Date.now()};const store=()=>put('copy:'+id,copy);
+      const send=async k=>{const p=P[k];if(!p)return;const m=merge(p.b,p.v,S[k]),v0=J(p.v);await api('save',k,J(m));S[k]=m;copy.state[k]=m;if(P[k]&&J(P[k].v)===v0)delete P[k];await keep();store();return m};
+      const link=async()=>{if(!S){const x=await call('resume',token);if(x.error!=null)throw Object.assign(new Error('หมดเวลาเข้าใช้ ความคืบหน้ายังเก็บอยู่ในเครื่อง เปิดแอปใหม่แล้วใส่รหัสอีกครั้ง'),{api:1});
+        S=x.state;Object.assign(copy,{...x,state:{...x.state},at:Date.now()});store()}};
+      let zt;const offMsg=()=>{pill('ไม่มีเน็ต บันทึกไว้ในเครื่องแล้ว','off');clearTimeout(zt);zt=setTimeout(()=>{const e=document.querySelector('#net.off');if(e){e.textContent='ไม่มีเน็ต';e.classList.add('mini')}},5000)};
+      const flush=()=>busy||(busy=(async()=>{try{await link();const n=Object.keys(P).length;for(const k of Object.keys(P))await send(k);pill(n?'ส่งความคืบหน้าแล้ว':'','ok');if(n)setTimeout(()=>pill(''),3000)}catch(e){if(isNet(e))offMsg();else pill(e.message,'off')}finally{busy=null}})());
+      if(off){for(const k in P)r.state[k]=P[k].v}
+      else for(const k of Object.keys(P))try{r.state[k]=await send(k)}catch(e){r.state[k]=merge(P[k].b,P[k].v,r.state[k]);if(!isNet(e)&&!/หมดเวลา/.test(e.message)){delete P[k];keep()}}
+      for(const k in r.state)base[k]=P[k]?P[k].b:JSON.parse(J(r.state[k]));
+      if(!off)store();
+      if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+      addEventListener('online',flush);addEventListener('offline',offMsg);
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(Object.keys(P).length||!S)&&navigator.onLine)flush()});
+      setTimeout(()=>{if(off){offMsg();if(navigator.onLine)setTimeout(flush,4000)}else if(!navigator.onLine)offMsg()},300);
+      return {
+        async save(k,v){P[k]={v:JSON.parse(J(v)),b:base[k]};await keep();
+          if(!navigator.onLine){offMsg();return}
+          try{await link();await send(k);if(!Object.keys(P).length&&document.querySelector('#net.off'))pill('')}
+          catch(e){if(isNet(e)){offMsg();return}if(!/หมดเวลา/.test(e.message)){delete P[k];keep()}throw e}},
+        async out(){removeEventListener('online',flush);removeEventListener('offline',offMsg);pill('');await del('copy:'+id)}
+      }}
+  }})();
+// แนะนำการติดตั้ง
+(function(){
+  const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(/mac/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1),h=document.getElementById('inst');
+  document.documentElement.classList.toggle('app',app);
+  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if(app)return h.remove();
+  h.innerHTML='<b>ติดตั้งเป็นแอปก่อนเข้าสู่ระบบ</b>'+(ios?'<ol><li>เปิดหน้านี้ด้วย <b>Safari</b></li><li>แตะปุ่มแชร์ (สี่เหลี่ยมมีลูกศรขึ้น) ถ้าไม่เห็น ให้แตะ ••• ก่อน</li><li>เลื่อนหา <b>เพิ่มไปยังหน้าจอโฮม</b></li><li>เปิด <b>เปิดเป็นเว็บแอป</b> ไว้ แล้วแตะ <b>เพิ่ม</b></li></ol><p>จากนั้นเปิดจากไอคอนนกฮูก แล้วค่อยใส่รหัส</p>'
+   :'<button type="button" id="insb" hidden>ติดตั้งแอป</button><ol id="inso"><li>เปิดหน้านี้ด้วย <b>Chrome</b></li><li>แตะเมนู ⋮ มุมขวาบน</li><li>เลือก <b>เพิ่มไปยังหน้าจอหลัก</b> หรือ <b>ติดตั้งแอป</b></li></ol>');
+  let ev=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;const b=document.getElementById('insb');if(!b)return;b.hidden=false;document.getElementById('inso').hidden=true;b.onclick=()=>{ev&&ev.prompt();ev=null;b.hidden=true;document.getElementById('inso').hidden=false}});
+  addEventListener('appinstalled',()=>{h.innerHTML='<b>ติดตั้งแล้ว</b><p>เปิดจากไอคอนนกฮูกบนหน้าจอได้เลย</p>'});
+})();
+
+document.addEventListener('touchstart',function(){},{passive:true}); // ให้ปุ่มยุบเมื่อแตะบน iPhone
+if(self!==top)document.documentElement.classList.add('insite');
+(function(){
+  const $=i=>document.getElementById(i), KEY='qe-token', NO='qe-no';
+  let mode=2,ticket=null;
+  const get=(k=KEY)=>{try{return localStorage.getItem(k)}catch(e){return null}};
+  const put=v=>{try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch(e){}};
+  const api=window.QE_API;
+  const call=(fn,...a)=>api?fetch(api,{method:'POST',credentials:'omit',redirect:'follow',body:JSON.stringify({fn:fn,args:a})}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
+    :new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a));
+  if(!api){let w=window;while(w!==w.parent){w=w.parent;w.postMessage('qe-ready','*')}}
+  $('owl').innerHTML='<button type="button" class="owlb hi" aria-label="นกฮูกโบกปีกทักทาย"><svg class="owl" viewBox="0 0 220 216" aria-hidden="true"><defs><radialGradient id="oB" cx=".36" cy=".24" r=".85"><stop offset="0" stop-color="#e6d6ff"/><stop offset=".38" stop-color="#bd9ff3"/><stop offset=".78" stop-color="#9270d6"/><stop offset="1" stop-color="#7350b8"/></radialGradient><radialGradient id="oW" cx=".35" cy=".2" r=".95"><stop offset="0" stop-color="#d3bcfb"/><stop offset=".55" stop-color="#9f7de2"/><stop offset="1" stop-color="#6f4cb4"/></radialGradient><radialGradient id="oT" cx=".42" cy=".2" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#f0e6ff"/><stop offset="1" stop-color="#cdb7f2"/></radialGradient><radialGradient id="oE" cx=".4" cy=".32" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".68" stop-color="#fbf8ff"/><stop offset="1" stop-color="#c9bbe6"/></radialGradient><radialGradient id="oP" cx=".45" cy=".7" r=".8"><stop offset="0" stop-color="#6a4a9c"/><stop offset=".5" stop-color="#2c1f49"/><stop offset="1" stop-color="#150d28"/></radialGradient><linearGradient id="oK" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd98c"/><stop offset="1" stop-color="#ef8f2a"/></linearGradient><linearGradient id="oC" x1=".1" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#93e0ae"/><stop offset=".5" stop-color="#4eb079"/><stop offset="1" stop-color="#2f8a58"/></linearGradient><linearGradient id="oD" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b9a66"/><stop offset=".35" stop-color="#5bbd86"/><stop offset="1" stop-color="#1f6a42"/></linearGradient><linearGradient id="oL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5f9eb"/><stop offset="1" stop-color="#9fdab3"/></linearGradient><filter id="oS" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter><filter id="oG" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter></defs><ellipse class="o-sh" cx="102" cy="205" rx="58" ry="7" fill="#4b2f86" opacity=".32" filter="url(#oS)"/><g class="o-bob"><g fill="url(#oK)"><ellipse cx="82" cy="197" rx="14" ry="8"/><ellipse cx="122" cy="197" rx="14" ry="8"/></g><g class="o-wave"><path d="M150 132C166 130 177 113 182 92C185 82 196 83 197 92C201 83 213 86 211 97C218 93 224 103 219 112C211 142 190 166 162 168C144 168 138 136 150 132z" fill="url(#oW)"/><path d="M197 92q-1 12-6 21M211 97q-3 11-9 19" fill="none" stroke="#7a57c0" stroke-width="2.6" stroke-linecap="round" opacity=".55"/><path d="M177 124q9-11 12-25" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5" filter="url(#oG)"/></g><path d="M42 112Q34 48 62 54Q102 40 142 54Q170 48 162 112Q168 196 102 196Q36 196 42 112z" fill="url(#oB)"/><path d="M50 150Q58 188 102 190Q146 188 154 150" fill="none" stroke="#e9dcff" stroke-width="5" opacity=".4" filter="url(#oG)"/><ellipse cx="102" cy="158" rx="39" ry="33" fill="url(#oT)"/><path d="M78 146q6 7 12 0M96 146q6 7 12 0M114 146q6 7 12 0" fill="none" stroke="#b79be8" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="102" cy="102" rx="52" ry="29" fill="#5b3aa0" opacity=".3" filter="url(#oS)"/><g class="o-eyes"><circle cx="79" cy="97" r="26" fill="url(#oE)"/><circle cx="125" cy="97" r="26" fill="url(#oE)"/><circle cx="82" cy="99" r="14.5" fill="url(#oP)"/><circle cx="122" cy="99" r="14.5" fill="url(#oP)"/><g fill="#fff"><circle cx="87" cy="93" r="5"/><circle cx="127" cy="93" r="5"/><circle cx="77" cy="105" r="2.4"/><circle cx="117" cy="105" r="2.4"/></g></g><path d="M92 113Q102 107 112 113Q109 128 102 130Q95 128 92 113z" fill="url(#oK)"/><path d="M97 114q5-3 9 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".85"/><g fill="#ff9dbb" opacity=".75" filter="url(#oG)"><ellipse cx="55" cy="124" rx="10" ry="6"/><ellipse cx="149" cy="124" rx="10" ry="6"/></g><path d="M66 53v14q36 18 72 0V53L102 67z" fill="url(#oD)"/><path d="M102 14L168 40L102 66L36 40z" fill="#1f6a42" stroke="#1f6a42" stroke-width="7" stroke-linejoin="round" transform="translate(0 4)"/><path d="M102 14L168 40L102 66L36 40z" fill="url(#oC)" stroke="url(#oC)" stroke-width="7" stroke-linejoin="round"/><path d="M54 37L100 19" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6" filter="url(#oG)"/><ellipse cx="102" cy="40" rx="6" ry="3.4" fill="#ffe59a"/><g class="o-tas"><path d="M104 40Q140 40 158 45V70" fill="none" stroke="#f7c948" stroke-width="4" stroke-linecap="round"/><path d="M152 69h12l2 17h-16z" fill="url(#oK)" stroke="#f2b23c" stroke-width="2" stroke-linejoin="round"/></g><g><path d="M60 166q22-9 42 3q20-12 42-3v28q-22-8-42 3q-20-11-42-3z" fill="#2f8a58" stroke="#2f8a58" stroke-width="7" stroke-linejoin="round"/><path d="M61 163q21-8 41 3q20-11 41-3v26q-21-7-41 3q-20-10-41-3z" fill="url(#oL)"/><path d="M102 167v24" stroke="#5dae7e" stroke-width="3"/><path d="M69 171q13-2 25 4M69 179q13-2 25 4M110 175q12-6 25-4M110 183q12-6 25-4" fill="none" stroke="#7cc496" stroke-width="2.6" stroke-linecap="round"/></g><path d="M44 128C32 146 36 176 58 182C70 182 72 168 64 160C56 152 58 140 54 130C52 124 47 123 44 128z" fill="url(#oW)"/><path d="M44 144q-2 14 7 25" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45" filter="url(#oG)"/></g></svg></button><div class="say"><b>'+(get(NO)?'ยินดีต้อนรับกลับมา':'สวัสดี ยินดีที่ได้พบกัน')+'</b>'+(get(NO)?'วันนี้มาเก็บเพิ่มอีกสักข้อด้วยกันนะ':'มาเตรียมสอบไปด้วยกัน ทีละข้อ')+'</div>';
+  $('owl').firstChild.onclick=function(){this.classList.remove('hi');void this.offsetWidth;this.classList.add('hi')};
+  const LB={2:'เข้าสู่ระบบ',3:'บันทึกและเข้าอ่าน'};
+  function show(m){mode=m;$('p2').hidden=m!==2;$('p3').hidden=m!==3;$('forgot').hidden=m!==2;$('b').textContent=LB[m];$('e').textContent='';
+    $('m').textContent=m===2?'ใส่หมายเลขและรหัส เพื่อเข้าอ่านและทบทวน':'ตั้งชื่อและรหัสของตนเอง'}
+  function busy(on,t){$('b').disabled=on;$('b').textContent=on?(t||'กำลังตรวจรหัส'):LB[mode]}
+  // ไม่ใส่หมายเลข = เข้าครั้งแรก / ใส่หมายเลข = รหัสที่ตั้งเอง และถ้ายังไม่เคยตั้ง จะลองเป็นรหัสครั้งแรกให้เอง
+  const enter=(n,w)=>!w?Promise.resolve({error:'กรุณาใส่รหัส'}):!n?call('first',w).then(r=>r.error&&/^รหัสไม่/.test(r.error)?{error:'รหัสไม่ถูกต้อง ถ้าเคยตั้งรหัสเองแล้ว ให้ใส่หมายเลขผู้ใช้ด้วย'}:r)
+    :call('login',n,w).then(r=>r.error&&/ยังไม่ได้ตั้งรหัสเอง/.test(r.error)?call('first',w).then(q=>q.error&&/^รหัสไม่/.test(q.error)?{error:'หมายเลขนี้ต้องใช้รหัสที่ได้รับจากเจ้าของเว็บก่อน ลองตรวจรหัสอีกครั้ง'}:q):r);
+  $('eye').onclick=()=>{const on=$('w').type==='password';['w','w1','w2'].forEach(i=>$(i).type=on?'text':'password');$('eye').textContent=on?'ซ่อนรหัส':'แสดงรหัส'};
+  async function start(r,off){
+    const Q=await QA.begin(r,call,off);
+    put(r.token);try{localStorage.setItem(NO,r.id)}catch(e){}
+    window.BACK={name:r.name,ai:!!r.ai,call:(fn,...a)=>call(fn,r.token,...a),state:r.state||{},
+      save:Q.save,
+      logout:async()=>{put(null);await Q.out();const done=()=>{document.body.innerHTML='<main class="lg"><form onsubmit="return false"><h1>ออกจากระบบแล้ว</h1><p>เปิดหน้านี้ใหม่เมื่อต้องการเข้าใช้อีกครั้ง</p></form></main>';document.head.appendChild(css)};call('logout',r.token).then(done,done)}};
+    const css=$('lg');css.remove();
+    $('root').innerHTML=r.page;
+    const s=document.createElement('script');s.textContent=r.data;document.body.appendChild(s);window.scrollTo(0,0);
+  }
+  const fail=()=>{busy(false);$('e').textContent=navigator.onLine?'เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง':'ตอนนี้ไม่มีเน็ต การเข้าครั้งแรกต้องใช้เน็ต'};
+  const err=t=>{busy(false);$('e').textContent=t};
+  $('f').addEventListener('submit',e=>{e.preventDefault();$('e').textContent='';
+    if(mode===3&&$('w1').value!==$('w2').value)return err('รหัสสองช่องไม่ตรงกัน');
+    busy(true,mode===3?'กำลังบันทึก':'');
+    (mode===2?enter($('n').value.trim(),$('w').value):call('setPass',ticket,$('d').value,$('w1').value)).then(r=>{
+      if(r.error){if(r.restart)show(2);return err(r.error)}
+      if(r.ticket){ticket=r.ticket;$('num').textContent=r.id;$('d').value=r.name;show(3);busy(false);window.scrollTo(0,0);return}
+      start(r)}).catch(fail)});
+  if(get(NO))$('n').value=get(NO);
+  const t=get();
+  if(t){busy(true,'กำลังเปิดต่อจากครั้งก่อน');const old=()=>QA.cached(get(NO)).then(c=>c?start({...c,token:t},true):fail());
+    if(!navigator.onLine)old();else{let end=false;const z=setTimeout(()=>{if(!end)QA.cached(get(NO)).then(c=>{if(c&&!end){end=true;start({...c,token:t},true)}})},9000);
+      call('resume',t).then(async r=>{if(end)return;end=true;clearTimeout(z);if(r.error!=null){put(null);await QA.drop(get(NO));busy(false)}else start(r)}).catch(()=>{if(end)return;end=true;clearTimeout(z);old()})}}
+})();
+</script>
+</body>
+</html>
